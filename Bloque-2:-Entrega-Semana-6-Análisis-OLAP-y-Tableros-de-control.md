@@ -43,4 +43,12 @@ Los cambios realizados fueron los siguientes:
 
 Como se observa en la imagen ya se cuenta con gráficos y filtros donde el usuario puede elegir la empresa, departamento, año y mes de interés, dando como resultado el nombre del aeropuerto de origen y/o destino, el número de sillas disponibles, el número de pasajeros y el porcentaje de sillas ocupadas. 
 
+* La cantidad de carga aérea saliente y entrante a través del tiempo por departamentos de Colombia
 
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CuboOlapNuevoCarga.PNG)
+
+De igual manera se puede filtrar por la empresa, departamento, año y mes de interés, dando como resultado el nombre del aeropuerto de origen y/o destino, el total de carga, la carga a bordo y el porcentaje de carga a bordo.
+
+* Comparar el comportamiento de los vuelos en un rango de fechas y para un aeropuerto seleccionado
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CuboOlapNuevoVuelos.PNG)
