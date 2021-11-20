@@ -2,7 +2,7 @@
 
 El tablero de control generado se puede consultar en el siguiente [Link ](https://app.powerbi.com/view?r=eyJrIjoiOGQxNTllY2QtNThlNS00NDA2LTk1YzktMDc2ZTEyNGY2MzM0IiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9&pageName=ReportSection)
 
-El principal cambio en esta entrega corresponde a las fuentes de datos utilizadas. En este caso se utiliza la nueva base de datos generada a partír del uso el etl  con historia tal como se uestra en las imagenes a continuación. Además, en terminos de funcionalidades el nuevo tablero cuenta con un boton de reset (esquina superior izquierda) que permite llevar al tablero a su versión orginal.  
+El principal cambio en esta entrega corresponde a las fuentes de datos utilizadas. En este caso se utiliza la nueva base de datos generada a partir del uso del etl  con historia tal como se muestra en las imágenes a continuación. Además, en términos de funcionalidades el nuevo tablero cuenta con un botón de reset (esquina superior izquierda) que permite llevar al tablero a su versión original.  
 
 ### Dimensiones 
 
@@ -23,6 +23,24 @@ El principal cambio en esta entrega corresponde a las fuentes de datos utilizada
 
 ## Adaptación del análisis OLAP previo
 
+El análisis OLAP actualizado se puede descargar en el siguiente [Link](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/OLAP_VERSION_DOS.xlsx)
+
 Inicialmente el análisis OLAP se encontraba de la siguiente manera:
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CuboOlapAnterior.PNG)
+
+Los cambios realizados fueron los siguientes:
+
+1. Fuente de datos: Se usa la nueva de base proporcionada a la cual se le realiza la limpieza de datos (ya mencionado anteriormente), un proceso de ETL y a partir de este, se sube a Microsoft SQL Server Management el script donde se encuentra la creación y la inserción de información tanto de las dimensiones como de la tabla de hechos. Posteriormente en Microsoft Visual Studio se crea el cubo OLAP como se observa en la siguiente imagen:
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/ModeloVisual.png)
+
+2. En el análisis OLAP actualizado se crean tres hojas, para responder las siguientes preguntas:
+
+* La cantidad de pasajeros salientes y entrantes a través del tiempo por departamentos de Colombia:
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CuboOlapNuevoPasajeros.PNG)
+
+Como se observa en la imagen ya se cuenta con gráficos y filtros donde el usuario puede elegir la empresa, departamento, año y mes de interés, dando como resultado el nombre del aeropuerto de origen y/o destino, el número de sillas disponibles, el número de pasajeros y el porcentaje de sillas ocupadas. 
 
 
