@@ -21,3 +21,8 @@ El principal cambio en esta entrega corresponde a las fuentes de datos utilizada
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/bloque%202%20semana%206/Anterior.png)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/bloque%202%20semana%206/Dashboard%20Adaptado.png)
 
+## Adaptación del análisis OLAP previo
+
+Inicialmente el análisis OLAP se encontraba de la siguiente manera:
+
+
