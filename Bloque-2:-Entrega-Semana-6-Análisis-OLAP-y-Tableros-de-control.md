@@ -52,3 +52,5 @@ De igual manera se puede filtrar por la empresa, departamento, año y mes de int
 * Comparar el comportamiento de los vuelos en un rango de fechas y para un aeropuerto seleccionado
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CuboOlapNuevoVuelos.PNG)
+
+En este análisis se puede filtrar por el nombre del aeropuerto y el mes, dando como resultado el número de vuelos por año para el aeropuerto elegido
