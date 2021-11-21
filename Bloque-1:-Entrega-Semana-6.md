@@ -182,4 +182,4 @@ Ya con todas las tablas de dimensiones creadas, se hace la creación de la tabla
 7
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla7.png)
 
-
+[Carpeta con modelo final](https://github.com/jglobaton10/Entregas_grupales_ETL/tree/main/CreacionETL/ModeloFinal)
