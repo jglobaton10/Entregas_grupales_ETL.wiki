@@ -12,7 +12,8 @@
 5. No se encuentran valores duplicados
 
 ## Diagrama del modelo multidimensional propuesto
-imagen1
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ModeloFinal/Diagrama.png)
 
 El diagrama propuesto se basa en una única tabla de hechos con la información agregada a nivel año mes de los vuelos registrados por empresa, tipo de vuelo, tipo de tráfico, tipo de equipo, e información de aeropuerto de origen y destino.
 
@@ -112,6 +113,57 @@ Para el manejo de la historia en la información del ancho de pista, longitud de
 
 ### Descripción del proceso ETL
 
+Se crea la base de datos en el ambiente de Coursera labs y se valida su creación
+ 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL1.png)
+
+En la base de datos nueva se crean las tablas que se usarán en el modelo multidimensional
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL2.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL3.png)
+
+Se valida al creación de las tablas, se importa la información de los archivos luego de hacer las transformaciones definidas
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL4.png)
+
+creación de la dimensión FechaMes
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL5.png)
+
+creación de la dimensión TipoVuelo
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL6.png)
+
+creación de la información TipoTrafico
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL7.png)
+
+creación de la información EmpresaTransportadora
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL8.png)
+
+creación de la información TipoEquipo
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL9.png)
+
+Para el manejo de historia de la información de aeropuertos, se divide la información en 3 data frames, uno por cada año de historia, para simular la carga incremental de información. Para la creación de la dimensión haciendo uso de la metodología tipo 2 se crea la función "actualizar_historia_aeropuertos", que recibe como único parámetro el archivo con la nueva información a cargar. Esta función carga la tabla actual de la base de datos: si la tabla esta vacía, carga el archivo parametro como carga inicial y asigna como '1900-01-01' como fecha inicio vigencia, '2300-01-01' como fecha fin vigencia y 'S' como vigencia de registro para todos los registros de la tabla. 
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL10.png)
+
+Si la tabla no esta vacía se hace una validación del nuevo archivo frente a la tabla actual de la base de datos, y se divide en los siguientes casos: 
+- si el left join entre la tabla de la bd y el nuevo archivo por la sigla del aeropuerto es vacío, quiere decir que no hay información nueva para ese aeropuerto. Estos registros se mantienen vigentes y no se modifican
+- si el left join entre la tabla de la bd y el nuevo archivo por la sigla del aeropuerto NO es vacío, quiere decir que hay nueva información para dicho aeropuerto. 
+
+Se guarda en una variable el ID máximo de los registros actuales de la base de datos
+
+De los registros a modificar se separan en dos, si el registro tiene tipo "N" quiere decir que no son vigentes y no se van a modificar. Si el registro tiene tipo "S" se cambia a tipo "N", se ajusta  la fecha fin vigencia al año del nuevo registro -1, con año y dia Diciembre 31. Con esto ya se han modificado los registros existentes de la base de datos
+
+Para los registros a insertar, se debe analizar si es la primera vez que este aeropuerto recibe información, o si una actualización de un aeropuerto existente. Si es primera vez, se crea el registro con version tipo "S", fecha inicio de vigencia '1900-01-01' y fecha fin vigencia '2300-01-01'. Si es actualización del aeropuerto se ajusta la version tipo"S", fecha inicio de vigencia el año del nuevo registro con mes y dia Enero 1. 
+
+Para todos los registros se les asigna el ID incremental basados en el máximo guardado anteriormente. Se hace una validación de los tipos de datos y se concatenan todos los dataframe utilizados
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL11.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL12.png)
+
+Se simula la carga de la información, y se van validando la cantidad de datos del dataframe concatenado y de la información final de la base de datos. al final se compara con la cantidad de datos del archivo aeropuertos
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL13.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL14.png)
+
+Ya con todas las tablas de dimensiones creadas, se hace la creación de la tabla de hechos
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL15.png)
+
 
 
