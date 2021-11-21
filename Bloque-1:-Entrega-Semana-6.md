@@ -110,6 +110,8 @@ CREATE TABLE IF NOT EXISTS DimAeropuertoHistoria\
 
 Para el manejo de la historia en la información del ancho de pista, longitud de pista y tipo de aeropuerto se hace uso del manejo tipo 2, ya que se requiere tener la información histórica de los cambios, por lo que el tipo 1 no es recomendable, y al analizar  se entiende que los cambios en infraestrucutra de los aeropuertos no es un proceso que se lleve a cabo de manera tan recurrente, máximo una vez al año, y por la cantidad de aeropuertos de la base de datos del país, la tasa de crecimiento de esta dimensión no es tan grande, por lo que la cantidad de filas de esta dimensión no será elevada.
 
+### Descripción del proceso ETL
 
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/ETL1.png)
 
 
