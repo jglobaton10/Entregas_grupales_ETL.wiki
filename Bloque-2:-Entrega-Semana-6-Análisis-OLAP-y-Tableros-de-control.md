@@ -56,3 +56,19 @@ De igual manera se puede filtrar por la empresa, departamento, año y mes de int
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CuboOlapNuevoVuelos.PNG)
 
 En este análisis se puede filtrar por el nombre del aeropuerto y el mes, dando como resultado el número de vuelos por año para el aeropuerto elegido
+
+## Nuevo análisis en  Tablero de Control
+
+El Tablero de control se puede encontrar en el siguiente enlace:
+[Nuevo análisis en tablero de control - Infraestructura Visible ](https://app.powerbi.com/view?r=eyJrIjoiOTMzZWJkYjEtY2UyZi00MTBhLTg5MjEtY2UzNmQzZGJjNjYwIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
+
+En este análisis es poder ver las diferencias en el comportamiento de las distintas variables según los cambios en las características del aeropuerto a través del tiempo (ancho de pista y longitud de pista).
+
+Cuando no hay ningún filtro se muestran los datos de distribución de todos los aeropuertos con respecto a longitud, ancho de pista (por año), categorías y explotadores. En esta primera vista podemos observar los datos generales de vuelos, cantidad de aeropuertos, tipos de vuelo y top 5 de aerolíneas con mayor cantidad de vuelos realizados.
+
+![https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%201.png](Vista Principal)
+
+Cuando se filtra por un aeropuerto, se puede observar cómo el aeropuerto ha evolucionado a través del tiempo en su longitud de pista y ancho. Sobre estas medidas y aplicando los filtros correspondientes es posible visualizar cómo ha sido el comportamiento de los vuelos en cantidad general, por tipos y por las 5 aerolíneas más representativas a través del tiempo para ese aeropuerto en particular. Se puede visualizar también de qué categoría es el aeropuerto y quién es el explotador.
+
+![Vista con filtro aplicado](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%202.png)
+
