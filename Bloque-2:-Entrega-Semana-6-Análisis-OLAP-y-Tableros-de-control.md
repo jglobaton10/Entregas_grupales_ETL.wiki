@@ -60,15 +60,12 @@ En este análisis se puede filtrar por el nombre del aeropuerto y el mes, dando 
 ## Nuevo análisis en  Tablero de Control
 
 El Tablero de control se puede encontrar en el siguiente enlace:
-[Nuevo análisis  en Tablero de control](https://app.powerbi.com/view?r=eyJrIjoiYjAyMGQyZGEtYzkyNS00NzA0LWJiYTYtNWYxMDk2ZGNjZjBjIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9&pageName=ReportSection)
+[Tablero de control](https://app.powerbi.com/view?r=eyJrIjoiNzYzNDQ0MDQtOWQ2Zi00MTllLTk4ODctNWJjNjczZWU3YjRkIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
 
-En este análisis es poder ver las diferencias en el comportamiento de las distintas variables según los cambios en las características del aeropuerto a través del tiempo (ancho de pista y longitud de pista).
+En este análisis está dirigido a las aerolíneas y busca evidenciar cómo influyeron los cambios en infraestructura y las decisiones tomadas por la aerolínea a través de ese mismo periodo de tiempo a nivel de aviones en los indicadores de aprovechamiento de sillas, carga y ocupación de vuelos.
 
-Cuando no hay ningún filtro se muestran los datos de distribución de todos los aeropuertos con respecto a longitud, ancho de pista (por año), categorías y explotadores. En esta primera vista podemos observar los datos generales de vuelos, cantidad de aeropuertos, tipos de vuelo y top 5 de aerolíneas con mayor cantidad de vuelos realizados.
+[Vista general del análisi](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%201.png)
 
-![Vista principal](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%201.png)
+[Vista con filtro aerolinea](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%202.png)
 
-Cuando se filtra por un aeropuerto, se puede observar cómo el aeropuerto ha evolucionado a través del tiempo en su longitud de pista y ancho. Sobre estas medidas y aplicando los filtros correspondientes es posible visualizar cómo ha sido el comportamiento de los vuelos en cantidad general, por tipos y por las 5 aerolíneas más representativas a través del tiempo para ese aeropuerto en particular. Se puede visualizar también de qué categoría es el aeropuerto y quién es el explotador.
-
-![Vista con filtro aplicado](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%202.png)
 
