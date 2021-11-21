@@ -35,6 +35,8 @@ Los cambios realizados fueron los siguientes:
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/ModeloVisual.png)
 
+En la parte izquierda de la imagen se observa la tabla de hechos y las dimensiones utilizadas para el análisis
+
 2. En el análisis OLAP actualizado se crean tres hojas, para responder las siguientes preguntas:
 
 * La cantidad de pasajeros salientes y entrantes a través del tiempo por departamentos de Colombia:
