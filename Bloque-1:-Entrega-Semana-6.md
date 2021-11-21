@@ -1,5 +1,101 @@
 # ETL con historia
 
+## Diagrama del modelo multidimensional propuesto
+imagen1
+
+El diagrama propuesto se basa en una única tabla de hechos con la información agregada a nivel año mes de los vuelos registrados por empresa, tipo de vuelo, tipo de tráfico, tipo de equipo, e información de aeropuerto de origen y destino.
+
+Luego de la revisión de los modelos multidimensionales propuestos en etapas anteriores, y con base en la retroalimentación recibida, se seleccionó un modelo con una única tabla de hechos, y se transformó la información de los aeropuertos en una única dimensión, con todas las características contenidas en el archivo de aeropuertos, adicionando el manejo de historia 
+
+## Scripts de la creación de tablas
+
+creacion_tablas='\
+CREATE TABLE IF NOT EXISTS DimFecha\
+(\
+    IDFecha INT NOT NULL,\
+    Año CHARACTER(4),\
+    Mes CHARACTER(2),\
+    PRIMARY KEY(IDFecha)\
+);\
+\
+CREATE TABLE IF NOT EXISTS DimTipo_Equipo\
+(\
+    IDEquipo INT NOT NULL,\
+    NombreEquipo CHARACTER(4),\
+    PRIMARY KEY(IDEquipo)\
+);\
+\
+CREATE TABLE IF NOT EXISTS DimTipoVuelo\
+(\
+    IDTipoVuelo INT NOT NULL,\
+    CodigoVuelo CHARACTER(1),\
+    TipoVuelo CHARACTER(10),\
+    PRIMARY KEY(IDTipoVuelo)\
+);\
+\
+CREATE TABLE IF NOT EXISTS DimTipo_Trafico\
+(\
+    IDTipoTrafico INT NOT NULL,\
+    Codigo_Trafico CHARACTER(1),\
+    Descripcion CHARACTER(10),\
+    PRIMARY KEY(IDTipoTrafico)\
+);\
+\
+CREATE TABLE IF NOT EXISTS DimEmpresaTransportadora\
+(\
+    IDEmpresa INT NOT NULL,\
+    NombreEmpresa CHARACTER(50),\
+    PRIMARY KEY(IDEmpresa)\
+);\
+\
+CREATE TABLE IF NOT EXISTS FactVuelos\
+(\
+    ID INT NOT NULL,\
+    IDFecha INT,\
+    IDEquipo INT,\
+    IDAeropuertoOrigen INT,\
+    IDAeropuertoDestino INT,\
+    IDTipoVuelo INT,\
+    IDTipoTrafico INT,\
+    IDEmpresa INT,\
+    Vuelos INT,\
+    Pasajeros INT,\
+    CargaBordo INT,\
+    TotalSillas INT,\
+    TotalCarga INT,\
+    PRIMARY KEY(ID)\
+);\
+\
+CREATE TABLE IF NOT EXISTS DimAeropuertoHistoria\
+(\
+    IDAeropuerto INT NOT NULL,\
+    Sigla CHARACTER(3),\
+    IATA CHARACTER(3),\
+    NombreAeropuerto CHARACTER(50),\
+    Categoria CHARACTER(50),\
+    Latitud DOUBLE,\
+    Longitud DOUBLE,\
+    Municipio  CHARACTER(50),\
+    Departamento CHARACTER(50),\
+    Propietario CHARACTER(50),\
+    Explotador CHARACTER(50),\
+    LongitudPista INT,\
+    AnchoPista INT,\
+    PBMO CHARACTER(50),\
+    Elevacion INT,\
+    Resolucion CHARACTER(50),\
+    Clase CHARACTER(50),\
+    Tipo CHARACTER(50),\
+    GCD_Municipio CHARACTER(50),\
+    GCD_Departamento CHARACTER(50),\
+    FechaInicioVigencia DATE,\
+    FechaFinVigencia DATE,\
+    VersionDelRegistro CHARACTER(1),\
+    Anio INT,\
+    PRIMARY KEY(IDAeropuerto)\
+);'
+
+
 ## Perfilamiento base de datos Aeropuertos
 1. Los valores nulos en las columnas IATA, propietario, pbmo, resolución y explotador fueron reemplazados con el valor no-especificado. 
 2.  Se elimina los registrados duplicados para el aeropuerto con sigla CUC.
