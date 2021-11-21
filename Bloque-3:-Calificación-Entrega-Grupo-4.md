@@ -1,1 +1,1 @@
-ejemplo
+# Visualización general del modelo
