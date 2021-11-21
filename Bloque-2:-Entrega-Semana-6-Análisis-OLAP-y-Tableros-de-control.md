@@ -64,8 +64,8 @@ El Tablero de control se puede encontrar en el siguiente enlace:
 
 En este análisis está dirigido a las aerolíneas y busca evidenciar cómo influyeron los cambios en infraestructura y las decisiones tomadas por la aerolínea a través de ese mismo periodo de tiempo a nivel de aviones en los indicadores de aprovechamiento de sillas, carga y ocupación de vuelos.
 
-[Vista general del análisi](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%201.png)
+![https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%201.png](Vista general del tablero)
 
-[Vista con filtro aerolinea](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%202.png)
+![https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura%20visible%20-%20Tablero%20de%20Control%20Nuevo%20An%C3%A1lisis%202.png](Vista por aerolínea)
 
 
