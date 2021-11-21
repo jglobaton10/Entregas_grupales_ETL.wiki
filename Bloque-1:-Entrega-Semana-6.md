@@ -168,6 +168,12 @@ Ya con todas las tablas de dimensiones creadas, se hace la creación de la tabla
 
 ### Ejemplos y estadisticas de la información cargada
 
-
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla1.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla2.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla3.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla4.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla5.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla6.png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETL/tabla7.png)
 
 
