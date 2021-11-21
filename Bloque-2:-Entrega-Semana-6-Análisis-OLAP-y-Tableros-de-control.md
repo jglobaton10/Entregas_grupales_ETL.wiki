@@ -60,7 +60,7 @@ En este análisis se puede filtrar por el nombre del aeropuerto y el mes, dando 
 ## Nuevo análisis en  Tablero de Control
 
 El Tablero de control se puede encontrar en el siguiente enlace:
-[Nuevo análisis en tablero de control - Infraestructura Visible ](https://app.powerbi.com/view?r=eyJrIjoiOTMzZWJkYjEtY2UyZi00MTBhLTg5MjEtY2UzNmQzZGJjNjYwIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
+[Nuevo análisis  en Tablero de control](https://app.powerbi.com/view?r=eyJrIjoiYjAyMGQyZGEtYzkyNS00NzA0LWJiYTYtNWYxMDk2ZGNjZjBjIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9&pageName=ReportSection)
 
 En este análisis es poder ver las diferencias en el comportamiento de las distintas variables según los cambios en las características del aeropuerto a través del tiempo (ancho de pista y longitud de pista).
 
