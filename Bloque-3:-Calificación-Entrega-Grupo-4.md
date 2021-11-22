@@ -33,3 +33,7 @@
 - Inversiones o cambios en la infraestructura de los aeropuertos basados en el impacto de cambios anteriores realizados, para el caso de los propietarios
 
 - Si se complementa el análisis con la recomendación del punto anterior, las aerolíneas podrían tomar decisiones del cambio en el tipo de aviones utilizados en cada aeropuerto según las condiciones de infraestructura 
+
+## Nota final
+
+Excelente
