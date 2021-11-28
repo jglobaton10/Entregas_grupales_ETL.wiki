@@ -1,6 +1,8 @@
 # Parte 1
 ### Formato de Análisis de Fuentes
 
+El análisis de las fuentes se encuentra en el siguiente [Enlace](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Plantilla-Fuentes%20de%20datos.xlsx)
+
 ### Perfilamiento de la base de datos del PIB
 
 El producto interior bruto (PIB) es un indicador económico que refleja el valor monetario de todos los bienes y servicios finales producidos por un territorio en un determinado periodo de tiempo. En este caso se trabajará con las bases de datos proporcionadas por el DANE entre los años 2014 al 2020.
