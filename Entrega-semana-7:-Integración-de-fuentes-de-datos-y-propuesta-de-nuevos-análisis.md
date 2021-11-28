@@ -2799,6 +2799,57 @@ ESTADISTICAS_PIB.loc[:,['DEPARTAMENTOS','Promedio','Desviacion','Minimo','Maximo
 # Parte 2
 ### Nueva versión Modelo Multidimensional
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/modelo.PNG)
+
+Para la inclusión de la información del PIB al modelo, se realizaron las siguientes modificaciones al modelo:
+- Se crea la dimensión DimInformaciónPIB, con manejo de historia tipo 2, que contiene la información del valor del PIB por año y departamento según la nueva base de datos.
+- Se modifica la dimensión DimAeropuertoHistoria, incluyendo la llave IDPIB, la cual será la relación de la nueva información con el modelo actual
+
+Las demas dimensiones y la tabla de hechos no se modifican
+
+A continuación se presenta el script de creación de la dimensión nueva, y de la modificación de la dimensión DimAeropuertoHistoria
+
+CREATE TABLE IF NOT EXISTS DimAeropuertoHistoria
+(
+    IDAeropuerto INT NOT NULL,
+    Sigla CHARACTER(3),
+    IATA CHARACTER(3),
+    NombreAeropuerto CHARACTER(50),
+    Municipio CHARACTER(50),
+    Departamento CHARACTER(50),
+    Categoria CHARACTER(50),
+    Latitud DOUBLE,
+    Longitud DOUBLE,
+    idMunicipio INT,
+    Propietario CHARACTER(50),
+    Explotador CHARACTER(50),
+    LongitudPista INT,
+    AnchoPista INT,
+    PBMO INT,
+    Elevacion INT,
+    Resolucion INT,
+    Clase CHARACTER(50),
+    Tipo CHARACTER(50),
+    GCD_Municipio CHARACTER(50),
+    GCD_Departamento CHARACTER(50),
+    FechaInicioVigencia DATE,
+    FechaFinVigencia DATE,
+    VersionDelRegistro CHARACTER(1),
+    Anio INT,
+    **IDPIB INT, **
+    PRIMARY KEY(IDAeropuerto)
+);
+
+**CREATE TABLE IF NOT EXISTS DimInformacionPIB**
+**(**
+    **IDPIB INT NOT NULL,**
+    **PIB INT,**
+    **FechaInicioVigencia DATE,**
+    **FechaFinVigencia DATE,**
+    **VersionRegistro CHARACTER(1),**
+    **PRIMARY KEY(IDPIB)**
+**);**
+
+
 ### Código asociado al nuevo ETL
 
 ### Resultados Base de Datos
