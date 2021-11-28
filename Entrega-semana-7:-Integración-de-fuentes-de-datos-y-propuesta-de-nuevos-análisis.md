@@ -3165,7 +3165,7 @@ El resultado total del ejercicio se puede consultar en el siguiente enlace
 ### Análisis 1: Relación entre PBI y número de pasajeros 
 
 
-Para este análisis se desarrolló un tablero de control el cual se encuentra desplegado en PowerBi. [link al tablero](https://app.powerbi.com/view?r=eyJrIjoiZTU2NzEwYWItODA2NC00MDg0LTg5NWItOTI2YTY0YjQyOWU2IiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9)
+Para este análisis se desarrolló un tablero de control el cual se encuentra desplegado en PowerBi. [https://app.powerbi.com/view?r=eyJrIjoiNzM5MzIzYzMtY2E1Yy00MDg3LWI3ODYtMzQ3NDVlNGE5OGRmIiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9)
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%201%20semana%207/tablero%201.PNG)
 
