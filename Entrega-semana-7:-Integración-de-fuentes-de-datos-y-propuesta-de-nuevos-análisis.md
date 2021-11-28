@@ -2794,6 +2794,14 @@ ESTADISTICAS_PIB.loc[:,['DEPARTAMENTOS','Promedio','Desviacion','Minimo','Maximo
 </div>
 
 
+# Parte 2
+### Nueva versión Modelo Multidimensional
+
+### Código asociado al nuevo ETL
+
+### Resultados Base de Datos
+
+
 # Parte 3
 ### Análisis 1: Relación entre PBI y número de pasajeros 
 
