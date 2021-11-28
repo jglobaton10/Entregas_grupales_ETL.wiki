@@ -1,3 +1,4 @@
+# Parte 1
 ### Perfilamiento de la base de datos del PIB
 
 El producto interior bruto (PIB) es un indicador económico que refleja el valor monetario de todos los bienes y servicios finales producidos por un territorio en un determinado periodo de tiempo. En este caso se trabajará con las bases de datos proporcionadas por el DANE entre los años 2014 al 2020.
@@ -2791,5 +2792,22 @@ ESTADISTICAS_PIB.loc[:,['DEPARTAMENTOS','Promedio','Desviacion','Minimo','Maximo
   </tbody>
 </table>
 </div>
+
+
+# Parte 3
+### Análisis 1: Relación entre PBI y número de pasajeros 
+
+Para este análisis se desarrolló un tablero de control el cual se encuentra desplegado en PowerBi. [link](https://app.powerbi.com/view?r=eyJrIjoiZTU2NzEwYWItODA2NC00MDg0LTg5NWItOTI2YTY0YjQyOWU2IiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9)
+
+
+
+
+
+
+
+
+
+
+
 
 
