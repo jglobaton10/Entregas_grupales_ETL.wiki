@@ -2798,7 +2798,7 @@ ESTADISTICAS_PIB.loc[:,['DEPARTAMENTOS','Promedio','Desviacion','Minimo','Maximo
 
 # Parte 2
 ### Nueva versión Modelo Multidimensional
-
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/modelo.PNG)
 ### Código asociado al nuevo ETL
 
 ### Resultados Base de Datos
