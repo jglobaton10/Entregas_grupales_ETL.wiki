@@ -2800,7 +2800,7 @@ ESTADISTICAS_PIB.loc[:,['DEPARTAMENTOS','Promedio','Desviacion','Minimo','Maximo
 ### Nueva versión Modelo Multidimensional
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/modelo.PNG)
 
-Para la inclusión de la información del PIB al modelo, se realizaron las siguientes modificaciones al modelo:
+Para la inclusión de la información del PIB, se realizaron las siguientes modificaciones al modelo:
 - Se crea la dimensión DimInformaciónPIB, con manejo de historia tipo 2, que contiene la información del valor del PIB por año y departamento según la nueva base de datos.
 - Se modifica la dimensión DimAeropuertoHistoria, incluyendo la llave IDPIB, la cual será la relación de la nueva información con el modelo actual
 
@@ -2808,49 +2808,195 @@ Las demas dimensiones y la tabla de hechos no se modifican
 
 A continuación se presenta el script de creación de la dimensión nueva, y de la modificación de la dimensión DimAeropuertoHistoria
 
-CREATE TABLE IF NOT EXISTS DimAeropuertoHistoria
-(
-    IDAeropuerto INT NOT NULL,
-    Sigla CHARACTER(3),
-    IATA CHARACTER(3),
-    NombreAeropuerto CHARACTER(50),
-    Municipio CHARACTER(50),
-    Departamento CHARACTER(50),
-    Categoria CHARACTER(50),
-    Latitud DOUBLE,
-    Longitud DOUBLE,
-    idMunicipio INT,
-    Propietario CHARACTER(50),
-    Explotador CHARACTER(50),
-    LongitudPista INT,
-    AnchoPista INT,
-    PBMO INT,
-    Elevacion INT,
-    Resolucion INT,
-    Clase CHARACTER(50),
-    Tipo CHARACTER(50),
-    GCD_Municipio CHARACTER(50),
-    GCD_Departamento CHARACTER(50),
-    FechaInicioVigencia DATE,
-    FechaFinVigencia DATE,
-    VersionDelRegistro CHARACTER(1),
-    Anio INT,
-    **IDPIB INT, **
-    PRIMARY KEY(IDAeropuerto)
-);
-
-**CREATE TABLE IF NOT EXISTS DimInformacionPIB**
-**(**
-    **IDPIB INT NOT NULL,**
-    **PIB INT,**
-    **FechaInicioVigencia DATE,**
-    **FechaFinVigencia DATE,**
-    **VersionRegistro CHARACTER(1),**
-    **PRIMARY KEY(IDPIB)**
-**);**
-
+CREATE TABLE IF NOT EXISTS DimAeropuertoHistoria\
+(\
+    IDAeropuerto INT NOT NULL,\
+    Sigla CHARACTER(3),\
+    IATA CHARACTER(3),\
+    NombreAeropuerto CHARACTER(50),\
+    Municipio CHARACTER(50),\
+    Departamento CHARACTER(50),\
+    Categoria CHARACTER(50),\
+    Latitud DOUBLE,\
+    Longitud DOUBLE,\
+    idMunicipio INT,\
+    Propietario CHARACTER(50),\
+    Explotador CHARACTER(50),\
+    LongitudPista INT,\
+    AnchoPista INT,\
+    PBMO INT,\
+    Elevacion INT,\
+    Resolucion INT,\
+    Clase CHARACTER(50),\
+    Tipo CHARACTER(50),\
+    GCD_Municipio CHARACTER(50),\
+    GCD_Departamento CHARACTER(50),\
+    FechaInicioVigencia DATE,\
+    FechaFinVigencia DATE,\
+    VersionDelRegistro CHARACTER(1),\
+    Anio INT,\
+    IDPIB INT,\ 
+    PRIMARY KEY(IDAeropuerto)\
+);\
+\
+CREATE TABLE IF NOT EXISTS DimInformacionPIB\
+(\
+    IDPIB INT NOT NULL,\
+    PIB INT,\
+    FechaInicioVigencia DATE,\
+    FechaFinVigencia DATE,\
+    VersionRegistro CHARACTER(1),\
+    PRIMARY KEY(IDPIB)\
+);\
 
 ### Código asociado al nuevo ETL
+
+A continuación se presenta el codigo para la creación de la dimension nueva, y la modificación de la dimension DimAeropuertosHistoria
+
+Se cargan nuevamente los archivos al modelo, incluyendo la nueva información
+
+```python
+dfvuelosnew = spark.read.format("csv").load("vuelos.csv",format="csv",sep=",",
+                                         inferSchema='true',header='true')
+dfaeropuertosconhistoria =spark.read.format("csv").load("aeropuertos.csv",format="csv",sep=",",
+                                         inferSchema='true',header='true')
+dfPIB=spark.read.format("csv").load("InformacionPIB.csv",format="csv",sep=",",
+                                         inferSchema='true',header='true')
+```
+Se realizan las transformaciones necesarias a como viene de origen la información de PIB
+
+```python
+#TransformacionInformacionPIB
+dfPIBUnpivot=dfPIB.withColumnRenamed("DEPARTAMENTOS","Departamento").withColumnRenamed("2014","Ano2014").withColumnRenamed("2015","Ano2015").withColumnRenamed("2016","Ano2016")\
+             .withColumnRenamed("2017","Ano2017").withColumnRenamed("2018","Ano2018").withColumnRenamed("2019","Ano2019")\
+             .withColumnRenamed("2020","Ano2020")
+unpivotExpr = "stack(7, 'Ano2014',Ano2014, 'Ano2015', Ano2015, 'Ano2016', Ano2016,'Ano2017', Ano2017,'Ano2018', Ano2018,'Ano2019', Ano2019,'Ano2020', Ano2020) as (Anio,PIB)"
+dfPIBUnpivot = dfPIBUnpivot.selectExpr("Codigo","Departamento", unpivotExpr).where("PIB is not null")    
+dfPIBUnpivot=dfPIBUnpivot.withColumn('Anio', substring('Anio', 4,4))
+dfPIBUnpivot=dfPIBUnpivot.withColumn('Departamento', 
+    when(dfPIBUnpivot.Departamento.startswith('San Andrés'),'San Andrés islas') \
+   .when(dfPIBUnpivot.Departamento.startswith('BOG'),'Bogotá, D.C.') \
+   .otherwise(dfPIBUnpivot.Departamento))
+```
+
+Se divide la información por año para simular la carga de la información en el tiempo
+```python
+#Para el ejemplo del manejo de historia, se divide el datafranme de PIB por año, 
+#con el fin de crear una base, y actualizaciones
+dfBIPparte1 = dfPIBUnpivot.filter(dfPIBUnpivot.Anio=="2014")
+dfBIPparte2 = dfPIBUnpivot.filter(dfPIBUnpivot.Anio=="2015")
+dfBIPparte3 = dfPIBUnpivot.filter(dfPIBUnpivot.Anio=="2016")
+dfBIPparte4 = dfPIBUnpivot.filter(dfPIBUnpivot.Anio=="2017")
+dfBIPparte5 = dfPIBUnpivot.filter(dfPIBUnpivot.Anio=="2018")
+```
+
+Se crea la función que pemritirá cargar los nuevos datos cuando esten disponibles
+
+```python
+# Actualización tabla Dim InformacionPIB
+from pyspark.sql.types import DateType
+def actualizar_historia_PIB(df_a_cargar):
+    
+    tablaDWH=spark.read.format('jdbc')\
+    .option('url', db_multidimensional_connection_string) \
+    .option('dbtable', '''(SELECT *
+    FROM  DimInformacionPIB) AS Temp_DimInformacionPIB''') \
+    .option('user', user) \
+    .option('password', passwd) \
+    .option('driver', 'org.mariadb.jdbc.Driver') \
+    .load()
+    
+    df=df_a_cargar.selectExpr('Departamento as Departamento', 'Anio as Anio', 'PIB as PIB')
+    if tablaDWH.count()==0:
+        
+        df=df.withColumn("FechaInicioVigencia",lit("1900-01-01"))
+        df=df.withColumn("FechaFinVigencia",lit("2300-01-01"))
+        df=df.withColumn("VersionDelRegistro",lit("S"))
+        df=df.dropDuplicates()
+        df=df.sort(col("Departamento"))
+        df = df.coalesce(1).withColumn("IDPIB", mid())
+        df.createOrReplaceTempView("df")
+        df = spark.sql("SELECT INT(IDPIB),STRING(Departamento),INT(PIB), DATE(FechaInicioVigencia),\
+                       DATE(FechaFinVigencia), STRING(VersionDelRegistro),INT(Anio) from df")
+        
+        df.toPandas().to_csv('ModelExt/DimInformacionPIB.csv')
+        x=df.count()
+        df.select('*').write.format('jdbc') \
+          .mode('overwrite') \
+          .option('url', db_multidimensional_connection_string) \
+          .option('dbtable', 'DimInformacionPIB') \
+          .option('user', user) \
+          .option('password', passwd) \
+          .option('driver', 'org.mariadb.jdbc.Driver') \
+          .save()
+    else:
+        tablaDWH.persist()
+        df_fechas_antiguas=tablaDWH.selectExpr('Departamento','Departamento as DepartamentoAnt')
+        df_fechas_antiguas=df_fechas_antiguas.dropDuplicates()
+        df_nuevo=df.selectExpr('Departamento','Anio as AnioNuevo')
+        df_nuevo=df_nuevo.dropDuplicates()
+        df_temp=tablaDWH.join(df_nuevo, how = 'left', on = 'Departamento')
+        #registros que no tienen actualizacion
+        df_temp.persist()
+        df_mantener=df_temp.filter(df_temp.AnioNuevo.isNull())
+        df_mantener=df_mantener.drop('AnioNuevo')
+        df_mantener=df_mantener.withColumn("Origen",lit("Mantener"))
+        #registros que si tienen actualización
+        df_actualizar=df_temp.filter(df_temp.AnioNuevo.isNotNull())
+        #registros viejos que no van a cambiar
+        df_actualizar.persist()
+        df_actualizar_registrosviejos=df_actualizar.filter(df_actualizar.VersionDelRegistro=="N")
+        df_actualizar_registrosviejos=df_actualizar_registrosviejos.drop('AnioNuevo')
+        #actualización de registros que eran vigentes
+        df_actualizar_registrosvigentes=df_actualizar.filter(df_actualizar.VersionDelRegistro=="S")
+        df_actualizar_registrosvigentes=df_actualizar_registrosvigentes.withColumn("VersionDelRegistro",lit("N"))
+        df_actualizar_registrosvigentes=df_actualizar_registrosvigentes.withColumn("FechaFinVigencia",
+                                                                                    sf.concat(sf.col('Anio'),sf.lit('-12-31'))
+                                                                                   )    
+        df_actualizar_registrosvigentes=df_actualizar_registrosvigentes.drop('AnioNuevo')
+        #registros nuevos para ingresar a la base
+        #Encontar llave máxima
+        max_key = tablaDWH.agg({"IDPIB": "max"}).collect()[0][0]
+        df_nuevos_registros=df.alias('df_nuevos_registros')
+        df_nuevos_registros=df_nuevos_registros.join(df_fechas_antiguas,how = 'left', on = 'Departamento')
+        df_nuevos_registros=df_nuevos_registros.withColumn("FechaInicioVigencia",when(df_nuevos_registros.DepartamentoAnt.isNull(),\
+                                                                                     '1900-01-01')\
+                                                           .otherwise(sf.concat(sf.col('Anio'),sf.lit('-01-01'))))
+        df_nuevos_registros=df_nuevos_registros.withColumn("FechaFinVigencia",lit("2300-01-01"))
+        df_nuevos_registros=df_nuevos_registros.withColumn("VersionDelRegistro",lit("S"))
+        df_nuevos_registros = df_nuevos_registros.withColumn('IDPIB',  mid() + max_key+1)
+        #unir en un solo dataframe
+        df_mantener.createOrReplaceTempView("df_mantener")
+        df_mantener = spark.sql("SELECT INT(IDPIB) ,STRING(Departamento),INT(PIB), DATE(FechaInicioVigencia),\
+                       DATE(FechaFinVigencia), STRING(VersionDelRegistro),INT(Anio) from df_mantener")
+        
+        df_actualizar_registrosviejos.createOrReplaceTempView("df_actualizar_registrosviejos")
+        df_actualizar_registrosviejos = spark.sql("SELECT INT(IDPIB) ,STRING(Departamento),INT(PIB), DATE(FechaInicioVigencia),\
+                       DATE(FechaFinVigencia), STRING(VersionDelRegistro),INT(Anio) from df_actualizar_registrosviejos")
+        
+        df_actualizar_registrosvigentes.createOrReplaceTempView("df_actualizar_registrosvigentes")
+        df_actualizar_registrosvigentes = spark.sql("SELECT INT(IDPIB) ,STRING(Departamento),INT(PIB), DATE(FechaInicioVigencia),\
+                       DATE(FechaFinVigencia), STRING(VersionDelRegistro),INT(Anio) from df_actualizar_registrosvigentes")
+        
+        df_nuevos_registros.createOrReplaceTempView("df_nuevos_registros")
+        df_nuevos_registros = spark.sql("SELECT INT(IDPIB) ,STRING(Departamento),INT(PIB), DATE(FechaInicioVigencia),\
+                       DATE(FechaFinVigencia), STRING(VersionDelRegistro),INT(Anio) from df_nuevos_registros")
+        
+        df2 = df_nuevos_registros.union(df_mantener)
+        df2 = df2.union(df_actualizar_registrosviejos)
+        df2 = df2.union(df_actualizar_registrosvigentes)
+        df2.toPandas().to_csv('ModelExt/DimInformacionPIB.csv')
+        x=df2.count()
+        df2.select('*').write.format('jdbc') \
+          .mode('overwrite') \
+          .option('url', db_multidimensional_connection_string) \
+          .option('dbtable', 'DimInformacionPIB') \
+          .option('user', user) \
+          .option('password', passwd) \
+          .option('driver', 'org.mariadb.jdbc.Driver') \
+          .save()
+    return x
+```
 
 ### Resultados Base de Datos
 
