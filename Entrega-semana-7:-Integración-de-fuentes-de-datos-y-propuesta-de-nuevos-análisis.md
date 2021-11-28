@@ -3176,7 +3176,9 @@ Para este análisis se desarrolló un tablero de control el cual se encuentra de
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%201%20semana%207/tablero%201.PNG)
 
 
+#### Publicación en el padlet 
 
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/Prueba%20de%20publicaci%C3%B3n%20en%20el%20padlet.png)
 
 
 
