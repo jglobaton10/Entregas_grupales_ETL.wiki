@@ -30,6 +30,9 @@ spark = sql_context.sparkSession
 ### Exploración de los datos:
 
 Se procede a importar la base de datos tal cual se extrae desde la página del PIB, exactamente desde https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/cuentas-nacionales-departamentales en la opción "Resultados por regiones". Esta base de datos contiene un gran número de información que se desagrega de acuerdo a la actividad económica
+
+La base se puede descargar en el siguiente [Enlace](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/PIB_DANE_ORIGINAL.xlsx)
+
 ![image.png](attachment:image.png)
 
 
