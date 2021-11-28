@@ -3158,7 +3158,7 @@ def actualizar_historia_aeropuertos(df_a_cargar):
 
 El resultado total del ejercicio se puede consultar en el siguiente enlace
 
-[ETL notebook Jupyter](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.ipynb)
+[ETL notebook Jupyter](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.ipynb)\
 [ETL PDF](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.pdf)
 
 ### Resultados Base de Datos
@@ -3172,10 +3172,9 @@ al igual quer la información de columnas y filas de dichas tablas
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/detalle.PNG)
 
 
+Copia de la base de datos final
 
-
-
-
+[Base de datos version3](https://drive.google.com/file/d/1d2-di5oF46GcOa_fI9Z-ssMpBt-NAqAR/view?usp=sharing)
 
 # Parte 3
 ### Análisis 1: Relación entre PBI y número de pasajeros 
