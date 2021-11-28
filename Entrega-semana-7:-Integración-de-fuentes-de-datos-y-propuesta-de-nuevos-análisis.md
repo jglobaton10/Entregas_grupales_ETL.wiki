@@ -3169,7 +3169,7 @@ Se presenta los prmeros 5 registros de las tablas creadas en la base de datos de
 
 al igual quer la información de columnas y filas de dichas tablas
 
-
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/detalle.PNG)
 
 
 
