@@ -2998,6 +2998,166 @@ def actualizar_historia_PIB(df_a_cargar):
     return x
 ```
 
+Finalmente se actualiza la función que carga la historia de la información de los aeropuertos, con el fin de crear la nueva columna IDPIB
+
+```python
+# Actualización tabla DimAeropuertoHistoria
+from pyspark.sql.types import DateType
+def actualizar_historia_aeropuertos(df_a_cargar):
+    
+    tablaDWH=spark.read.format('jdbc')\
+    .option('url', db_multidimensional_connection_string) \
+    .option('dbtable', '''(SELECT *
+    FROM  DimAeropuertoHistoria) AS Temp_DimAeropuertoHistoria''') \
+    .option('user', user) \
+    .option('password', passwd) \
+    .option('driver', 'org.mariadb.jdbc.Driver') \
+    .load()
+
+    
+    InfoPIB=spark.read.format('jdbc')\
+    .option('url', db_multidimensional_connection_string) \
+    .option('dbtable', '''(SELECT *
+    FROM  DimInformacionPIB) AS Temp_DimInformacionPIB''') \
+    .option('user', user) \
+    .option('password', passwd) \
+    .option('driver', 'org.mariadb.jdbc.Driver') \
+    .load()
+    InfoPIB.createOrReplaceTempView("InfoPIB")
+    
+    df=df_a_cargar.selectExpr('sigla as Sigla', 'iata as IATA', 'nombre as NombreAeropuerto',
+                                          'municipio as Municipio','departamento as Departamento', 'categoria as Categoria',
+                                           'latitud as Latitud','longitud as Longitud', 'propietario as Propietario',
+                                           'explotador as Explotador','longitud_pista as LongitudPista',
+                                           'ancho_pista as AnchoPista', 'pbmo as PBMO', 'elevacion as Elevacion',
+                                           'resolucion as Resolucion','clase as Clase', 'tipo as Tipo', 
+                                           'gcd_municipio as GCD_Municipio', 'gcd_departamento as GCD_Departamento',
+                                           'Ano as Anio')
+    if tablaDWH.count()==0:
+        
+        df=df.withColumn("FechaInicioVigencia",lit("1900-01-01"))
+        df=df.withColumn("FechaFinVigencia",lit("2300-01-01"))
+        df=df.withColumn("VersionDelRegistro",lit("S"))
+        df=df.dropDuplicates()
+        df=df.sort(col("Sigla"))
+        df = df.coalesce(1).withColumn("IDAeropuerto", mid())
+        df.createOrReplaceTempView("df")
+        df = spark.sql("SELECT INT(IDAeropuerto), STRING(Sigla), STRING(IATA), STRING(NombreAeropuerto),\
+                        STRING(Categoria),DOUBLE(Latitud), DOUBLE(Longitud),STRING(Municipio), STRING(df.Departamento), \
+                         STRING(Propietario),STRING(Explotador),INT(LongitudPista), INT(AnchoPista),\
+                        STRING(PBMO),INT(Elevacion), STRING(Resolucion), STRING(Clase),\
+                        STRING(Tipo),STRING(GCD_Municipio), STRING(GCD_Departamento), DATE(df.FechaInicioVigencia),\
+                       DATE(df.FechaFinVigencia), STRING(df.VersionDelRegistro),INT(df.Anio), INT(InfoPIB.IDPIB) from df\
+                       left join InfoPIB on InfoPIB.Departamento= df.Departamento and\
+                             InfoPIB.Anio= df.Anio")
+        
+        df.toPandas().to_csv('ModelExt/DimAeropuertoHistoria.csv')
+        x=df.count()
+        df.select('*').write.format('jdbc') \
+          .mode('overwrite') \
+          .option('url', db_multidimensional_connection_string) \
+          .option('dbtable', 'DimAeropuertoHistoria') \
+          .option('user', user) \
+          .option('password', passwd) \
+          .option('driver', 'org.mariadb.jdbc.Driver') \
+          .save()
+    else:
+        tablaDWH.persist()
+        df_fechas_antiguas=tablaDWH.selectExpr('Sigla','Sigla as SiglaAnt')
+        df_fechas_antiguas=df_fechas_antiguas.dropDuplicates()
+        df_nuevo=df.selectExpr('Sigla','Anio as AnioNuevo')
+        df_nuevo=df_nuevo.dropDuplicates()
+        df_temp=tablaDWH.join(df_nuevo, how = 'left', on = 'Sigla')
+        #registros que no tienen actualizacion
+        df_temp.persist()
+        df_mantener=df_temp.filter(df_temp.AnioNuevo.isNull())
+        df_mantener=df_mantener.drop('AnioNuevo')
+        df_mantener=df_mantener.withColumn("Origen",lit("Mantener"))
+        #registros que si tienen actualización
+        df_actualizar=df_temp.filter(df_temp.AnioNuevo.isNotNull())
+        #registros viejos que no van a cambiar
+        df_actualizar.persist()
+        df_actualizar_registrosviejos=df_actualizar.filter(df_actualizar.VersionDelRegistro=="N")
+        df_actualizar_registrosviejos=df_actualizar_registrosviejos.drop('AnioNuevo')
+        #actualización de registros que eran vigentes
+        df_actualizar_registrosvigentes=df_actualizar.filter(df_actualizar.VersionDelRegistro=="S")
+        df_actualizar_registrosvigentes=df_actualizar_registrosvigentes.withColumn("VersionDelRegistro",lit("N"))
+        df_actualizar_registrosvigentes=df_actualizar_registrosvigentes.withColumn("FechaFinVigencia",
+                                                                                    sf.concat(sf.col('AnioNuevo')-1,sf.lit('-12-31'))
+                                                                                   )    
+        df_actualizar_registrosvigentes=df_actualizar_registrosvigentes.drop('AnioNuevo')
+        #registros nuevos para ingresar a la base
+        #Encontar llave máxima
+        max_key = tablaDWH.agg({"IDAeropuerto": "max"}).collect()[0][0]
+        df_nuevos_registros=df.alias('df_nuevos_registros')
+        df_nuevos_registros=df_nuevos_registros.join(df_fechas_antiguas,how = 'left', on = 'Sigla')
+        df_nuevos_registros=df_nuevos_registros.withColumn("FechaInicioVigencia",when(df_nuevos_registros.SiglaAnt.isNull(),\
+                                                                                     '1900-01-01')\
+                                                           .otherwise(sf.concat(sf.col('Anio'),sf.lit('-01-01'))))
+        df_nuevos_registros=df_nuevos_registros.withColumn("FechaFinVigencia",lit("2300-01-01"))
+        df_nuevos_registros=df_nuevos_registros.withColumn("VersionDelRegistro",lit("S"))
+        df_nuevos_registros = df_nuevos_registros.withColumn('IDAeropuerto',  mid() + max_key+1)
+        #unir en un solo dataframe
+        df_mantener.createOrReplaceTempView("df_mantener")
+        df_mantener = spark.sql("SELECT INT(IDAeropuerto), STRING(Sigla), STRING(IATA), STRING(NombreAeropuerto),\
+                        STRING(Categoria),DOUBLE(Latitud), DOUBLE(Longitud),STRING(Municipio), STRING(df_mantener.Departamento), \
+                         STRING(Propietario),STRING(Explotador),INT(LongitudPista), INT(AnchoPista),\
+                        STRING(PBMO),INT(Elevacion), STRING(Resolucion), STRING(Clase),\
+                        STRING(Tipo),STRING(GCD_Municipio), STRING(GCD_Departamento), DATE(df_mantener.FechaInicioVigencia),\
+                       DATE(df_mantener.FechaFinVigencia), STRING(df_mantener.VersionDelRegistro),INT(df_mantener.Anio), INT(InfoPIB.IDPIB) from df_mantener\
+                       left join InfoPIB on InfoPIB.Departamento= df_mantener.Departamento and\
+                             InfoPIB.Anio= df_mantener.Anio")
+        
+        df_actualizar_registrosviejos.createOrReplaceTempView("df_actualizar_registrosviejos")
+        df_actualizar_registrosviejos = spark.sql("SELECT INT(IDAeropuerto), STRING(Sigla), STRING(IATA), STRING(NombreAeropuerto),\
+                        STRING(Categoria),DOUBLE(Latitud), DOUBLE(Longitud),STRING(Municipio), STRING(df_actualizar_registrosviejos.Departamento), \
+                         STRING(Propietario),STRING(Explotador),INT(LongitudPista), INT(AnchoPista),\
+                        STRING(PBMO),INT(Elevacion), STRING(Resolucion), STRING(Clase),\
+                        STRING(Tipo),STRING(GCD_Municipio), STRING(GCD_Departamento), DATE(df_actualizar_registrosviejos.FechaInicioVigencia),\
+                       DATE(df_actualizar_registrosviejos.FechaFinVigencia), STRING(df_actualizar_registrosviejos.VersionDelRegistro),INT(df_actualizar_registrosviejos.Anio), INT(InfoPIB.IDPIB) from df_actualizar_registrosviejos\
+                       left join InfoPIB on InfoPIB.Departamento= df_actualizar_registrosviejos.Departamento and\
+                             InfoPIB.Anio= df_actualizar_registrosviejos.Anio")
+        
+        df_actualizar_registrosvigentes.createOrReplaceTempView("df_actualizar_registrosvigentes")
+        df_actualizar_registrosvigentes = spark.sql("SELECT INT(IDAeropuerto), STRING(Sigla), STRING(IATA), STRING(NombreAeropuerto),\
+                        STRING(Categoria),DOUBLE(Latitud), DOUBLE(Longitud),STRING(Municipio), STRING(df_actualizar_registrosvigentes.Departamento), \
+                         STRING(Propietario),STRING(Explotador),INT(LongitudPista), INT(AnchoPista),\
+                        STRING(PBMO),INT(Elevacion), STRING(Resolucion), STRING(Clase),\
+                        STRING(Tipo),STRING(GCD_Municipio), STRING(GCD_Departamento), DATE(df_actualizar_registrosvigentes.FechaInicioVigencia),\
+                       DATE(df_actualizar_registrosvigentes.FechaFinVigencia), STRING(df_actualizar_registrosvigentes.VersionDelRegistro),INT(df_actualizar_registrosvigentes.Anio), INT(InfoPIB.IDPIB) from df_actualizar_registrosvigentes\
+                       left join InfoPIB on InfoPIB.Departamento= df_actualizar_registrosvigentes.Departamento and\
+                             InfoPIB.Anio= df_actualizar_registrosvigentes.Anio")
+        
+        df_nuevos_registros.createOrReplaceTempView("df_nuevos_registros")
+        df_nuevos_registros = spark.sql("SELECT INT(IDAeropuerto), STRING(Sigla), STRING(IATA), STRING(NombreAeropuerto),\
+                        STRING(Categoria),DOUBLE(Latitud), DOUBLE(Longitud),STRING(Municipio), STRING(df_nuevos_registros.Departamento), \
+                         STRING(Propietario),STRING(Explotador),INT(LongitudPista), INT(AnchoPista),\
+                        STRING(PBMO),INT(Elevacion), STRING(Resolucion), STRING(Clase),\
+                        STRING(Tipo),STRING(GCD_Municipio), STRING(GCD_Departamento), DATE(df_nuevos_registros.FechaInicioVigencia),\
+                       DATE(df_nuevos_registros.FechaFinVigencia), STRING(df_nuevos_registros.VersionDelRegistro),INT(df_nuevos_registros.Anio), INT(InfoPIB.IDPIB) from df_nuevos_registros\
+                       left join InfoPIB on InfoPIB.Departamento= df_nuevos_registros.Departamento and\
+                             InfoPIB.Anio= df_nuevos_registros.Anio")
+        
+        df2 = df_nuevos_registros.union(df_mantener)
+        df2 = df2.union(df_actualizar_registrosviejos)
+        df2 = df2.union(df_actualizar_registrosvigentes)
+        
+        df2.toPandas().to_csv('ModelExt/DimAeropuertoHistoria.csv')
+        x=df2.count()
+        df2.select('*').write.format('jdbc') \
+          .mode('overwrite') \
+          .option('url', db_multidimensional_connection_string) \
+          .option('dbtable', 'DimAeropuertoHistoria') \
+          .option('user', user) \
+          .option('password', passwd) \
+          .option('driver', 'org.mariadb.jdbc.Driver') \
+          .save()
+    return x
+```python
+
+El resultado total del ejercicio se puede consultar en el siguiente enlace
+
+
 ### Resultados Base de Datos
 
 
