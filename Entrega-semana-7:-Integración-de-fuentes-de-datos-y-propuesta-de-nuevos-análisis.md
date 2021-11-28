@@ -3158,8 +3158,18 @@ def actualizar_historia_aeropuertos(df_a_cargar):
 
 El resultado total del ejercicio se puede consultar en el siguiente enlace
 
+[ETL notebook Jupyter](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.ipynb)
+[ETL PDF](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.pdf)
 
 ### Resultados Base de Datos
+
+Se presenta los prmeros 5 registros de las tablas creadas en la base de datos de sql server
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/tablasfinales.PNG)
+
+al igual quer la información de columnas y filas de dichas tablas
+
+
 
 
 
