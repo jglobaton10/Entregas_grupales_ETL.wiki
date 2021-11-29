@@ -24,6 +24,7 @@ El análisis queda publicado en el siguiente [link de padlet](https://uniandes.p
 
 # Entregable 3
 
+## Parte 1: Avance del proceso de ETL
 
 ## Parte 2: Avance de implementación de análisis
 
