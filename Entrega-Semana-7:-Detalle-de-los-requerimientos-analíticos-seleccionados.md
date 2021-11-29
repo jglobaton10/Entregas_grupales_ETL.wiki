@@ -2,8 +2,10 @@
 
 ## Parte 1: Mockups propuestos
 
-### Análisis OLAP 
+### Tablero de control
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Mockup%20An%C3%A1lisis%20S7%20-%20B2.png)
 
+### Análisis OLAP 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/ola.PNG)
 
 
@@ -23,6 +25,7 @@ Hasta el momento  ya se tienen implementado los análisis sobre datos que aún n
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/Screenshot%20(145).png)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/Screenshot%20(146).png)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/TC%20ANalisis%20propuesto.png)
 
 
 
