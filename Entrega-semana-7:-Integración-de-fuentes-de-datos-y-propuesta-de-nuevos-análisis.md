@@ -1,9 +1,10 @@
-# Parte 1
-### Formato de Análisis de Fuentes
+
+# Entregable 1
+### Parte 1: Formato de Análisis de Fuentes
 
 El análisis de las fuentes se encuentra en el siguiente [Enlace](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Plantilla-Fuentes%20de%20datos.xlsx)
 
-### Perfilamiento de la base de datos del PIB
+### Parte 2: Perfilamiento de la base de datos del PIB
 
 El producto interior bruto (PIB) es un indicador económico que refleja el valor monetario de todos los bienes y servicios finales producidos por un territorio en un determinado periodo de tiempo. En este caso se trabajará con las bases de datos proporcionadas por el DANE entre los años 2014 al 2020.
 La calidad de la información es excelente pues se están tomando los datos directamente de la página del Departamento Administrativo Nacional de Estadística (DANE)
@@ -2798,8 +2799,8 @@ ESTADISTICAS_PIB.loc[:,['DEPARTAMENTOS','Promedio','Desviacion','Minimo','Maximo
 </div>
 
 
-# Parte 2
-### Nueva versión Modelo Multidimensional
+# Entregable 2
+### Parte 1: Nueva versión Modelo Multidimensional
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/modelo.PNG)
 
 Para la inclusión de la información del PIB, se realizaron las siguientes modificaciones al modelo:
@@ -2851,7 +2852,7 @@ CREATE TABLE IF NOT EXISTS DimInformacionPIB\
     PRIMARY KEY(IDPIB)\
 );\
 
-### Código asociado al nuevo ETL
+### Parte 2: Código asociado al nuevo ETL
 
 A continuación se presenta el codigo para la creación de la dimension nueva, y la modificación de la dimension DimAeropuertosHistoria
 
@@ -3163,7 +3164,7 @@ El resultado total del ejercicio se puede consultar en el siguiente enlace
 [ETL notebook Jupyter](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.ipynb)\
 [ETL PDF](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLAeropuertosInfoExt.pdf)
 
-### Resultados Base de Datos
+### Parte 3: Resultados Base de Datos
 
 Se presenta los prmeros 5 registros de las tablas creadas en la base de datos de sql server
 
@@ -3178,9 +3179,16 @@ Copia de la base de datos final
 
 [Base de datos version3](https://drive.google.com/file/d/1d2-di5oF46GcOa_fI9Z-ssMpBt-NAqAR/view?usp=sharing)
 
-# Parte 3
-### Análisis 1: Relación entre PIB y número de pasajeros 
+# Entregable 3
 
+### Parte 1: Documentación de nuevos análisis
+En el archivo adjunto se puede observar la documentación de los nuevos análisis propuestos en la hoja Temas analíticos Bloque 1.
+[Temas analíticos Bloque 1](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Plantilla-Hoja%20Temas%20anal%C3%ADticos.xlsx)
+
+
+### Parte 2: Documentación correspondiente a los análisis
+
+### Análisis 1: Relación entre PIB y número de pasajeros 
 
 Para este análisis se desarrolló un tablero de control el cual se encuentra desplegado en PowerBi. [Link al tablero](https://app.powerbi.com/view?r=eyJrIjoiNzM5MzIzYzMtY2E1Yy00MDg3LWI3ODYtMzQ3NDVlNGE5OGRmIiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9)
 
