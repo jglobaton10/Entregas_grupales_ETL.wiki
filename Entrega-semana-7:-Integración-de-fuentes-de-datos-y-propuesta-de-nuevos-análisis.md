@@ -3179,13 +3179,18 @@ Copia de la base de datos final
 [Base de datos version3](https://drive.google.com/file/d/1d2-di5oF46GcOa_fI9Z-ssMpBt-NAqAR/view?usp=sharing)
 
 # Parte 3
-### Análisis 1: Relación entre PBI y número de pasajeros 
+### Análisis 1: Relación entre PIB y número de pasajeros 
 
 
 Para este análisis se desarrolló un tablero de control el cual se encuentra desplegado en PowerBi. [Link al tablero](https://app.powerbi.com/view?r=eyJrIjoiNzM5MzIzYzMtY2E1Yy00MDg3LWI3ODYtMzQ3NDVlNGE5OGRmIiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9)
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%201%20semana%207/tablero%201.PNG)
 
+### Análisis 2: Variaciones del PIB vs Infraestructura y comportamiento en vuelos
+
+Para este análisis se desarrolló un análisis OLAP que se encuentra desplegado en Excel. [Link al OLAP](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/OLAP%20Fuente%20Ext.xlsx)
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Imagen%20OLAP%20Fuente%20Ext.png)
 
 #### Publicación en el padlet 
 
