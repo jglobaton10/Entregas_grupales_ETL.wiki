@@ -1,3 +1,10 @@
+# Entregable 1
+
+## Documentación de análisis (requerimientos analíticos)
+En el siguiente archivo de Excel en la Hoja Temas analíticos Bloque 2 se encuentra documentado el análisis
+[Temas analíticos Bloque 2](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Plantilla-Hoja%20Temas%20anal%C3%ADticos.xlsx)
+
+
 # Entregable 2 
 
 ## Parte 1: Mockups propuestos
@@ -17,11 +24,14 @@ El análisis queda publicado en el siguiente [link de padlet](https://uniandes.p
 
 # Entregable 3
 
-## Avance análisis de implementación de analisis OLAP
+
+## Parte 2: Avance de implementación de análisis
+
+### Análisis OLAP y Tablero de Control
 
 Hasta el momento  ya se tienen implementado los análisis sobre datos que aún no se han procesado.  Para la versión final se espera contar el proceso de ETL pertinente para esta implementación.  A continuación se presenta un archivo excel con el avance. [Link al archivo](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/OLAP%20analisis%20fase%202.xlsx)
 
-### Imagenes del avance 
+### Imágenes del avance 
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/Screenshot%20(145).png)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Bloque%202%20semana%207/Screenshot%20(146).png)
