@@ -26,6 +26,8 @@ El análisis queda publicado en el siguiente [link de padlet](https://uniandes.p
 
 ## Parte 1: Avance del proceso de ETL
 
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/DIAGRAMAETL.PNG)
+
 ## Parte 2: Avance de implementación de análisis
 
 ### Análisis OLAP y Tablero de Control
