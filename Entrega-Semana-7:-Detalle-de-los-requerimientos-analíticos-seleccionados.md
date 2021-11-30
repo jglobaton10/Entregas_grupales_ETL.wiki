@@ -28,6 +28,11 @@ El análisis queda publicado en el siguiente [link de padlet](https://uniandes.p
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/DIAGRAMAETL.PNG)
 
+Link al Notebook de jupyter con el avance del proceso de ETL
+
+[Notebook](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/CreacionETLSem7/ETLModeloFinal.ipynb)
+
+
 ## Parte 2: Avance de implementación de análisis
 
 ### Análisis OLAP y Tablero de Control
