@@ -9,3 +9,48 @@ Se actualizó para que tome los datos de la última versión de la base de datos
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero.PNG)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_2..PNG)
+
+# Entregable 3
+La metodología propuesta se puede apreciar en la figura a continuación. Esta se diseñó a partir de la metodología del grupo
+Kimball e incorpora elementos de la metodología CRIPS-DM y del desarrollo ágil.
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/Capture.PNG)
+
+- Entendimiento del negocio: Se recolecta información del negocio en especial de lo que hace, las dependencias que lo
+conforman y los sistemas que lo integran.
+   - Entregables: Análisis de requerimientos y entrevistas con expertos de negocio.
+ 
+- Entendimiento de los datos: Se estudian a profundidad los sistemas que conforman la organización, el flujo de los datos,
+los métodos de recolección y la data que se tiene almacenada. Además, se busca comprender los datos con los que se
+cuenta en el momento, su calidad y especificaciones.
+  - Entregables: Perfilamiento de los datos.
+
+- Planeación: Reuniones con los miembros del equipo para determinar las acciones que se van a  tomar en relación con el desarrollo de los entregables semanales del proyecto. Hay entre las fases de diseño y esta fase. 
+  - Entregables: Lista de asignaciones con fecha y persona a cargo. 
+
+- Diseño de modelos: Se genera el diseño de la base de datos que se va a cargar en sql server o mysql. 
+  - Entregable: Diagrama entidad relación de la base de datos.
+- Diseño del proceso ETL: Se genera el diagrama que describe en que orden se va aejecutar el proceso ETL.
+  - Entregables: Diagrama de ETL. 
+
+- Implementación: Se genera el script de generación de tablas de la base de datos y se ejecuta en sql server o mysql de acurdo a la decisión del equipo. Se crea el  proceso ETL en pyspark basado en el diagrama de ETL.
+ - Entregables:
+   - Archivo .sql que permita generar la base de datos y popularla. 
+   - Notebook con el proceso de ETL que permita popular la base de datos.  
+
+- Diseño de Dashboards y Diseño de análisis OLAP: Se generan mockups de análisis que se van a implementar con los elementos gráficos y funcionalidades que se van a incorporar en estos mismos. 
+  - Mockups de tableros y análisis OLAP.
+- Implementación (Dashboards y OLAP): Se implementan los tableros de control en PowerBI y los análisis OLAP en excel.  
+  - Entregables:
+    - Archivo excel con el análisis emplementado. 
+    - Archivo .pbix con el tablero de control.
+- Despliegue: En caso de tener una licencia de powerbi pro, se sube el tablero a un espacio de trabajo en la nube y luego se despliega en la web.  
+  - Entregables: Link en dónde se puede consultar el tablero. 
+
+
+
+
+
+
+ 
+
