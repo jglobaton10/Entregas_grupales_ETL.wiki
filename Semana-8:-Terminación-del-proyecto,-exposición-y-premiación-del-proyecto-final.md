@@ -1,7 +1,10 @@
-
+# Entregable 1 Diagrama definitivo del Modelo Multidimensional
+Diagrama definitivo de los modelos multidimensionales utilizados en el proyecto y descripción con la justificación de los últimos ajustes realizados.
 
 
 # Entregable 2
+
+## Código ETL 
 
 ## Análisis 1: Variación entre infraestructura de aeropuertos y número de vuelos (Tablero de control)
 ### [Link al tablero de control](https://app.powerbi.com/view?r=eyJrIjoiZDNkMTY0YTMtZDYzOS00ODZjLWFhOWYtMWQ1ZDE0ZjRlNGI5IiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9&pageName=ReportSection)
@@ -32,7 +35,13 @@ Acciones o decisiones que pueden tomar esos actores con los análisis
 
 ![Participación de mercado hacia un destino en específico](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Imagen%20Tablero%20Nuevo%20An%C3%A1lisis%202.png)
 
-# Entregable 3
+## Análisis # 3
+
+# Entregable 3. 
+
+## Parte 1: Diagrama de arquitectura de componentes
+
+## Parte 2. Metodología propuesta
 La metodología propuesta se puede apreciar en la figura a continuación. Esta se diseñó a partir de la metodología del grupo
 Kimball e incorpora elementos de la metodología CRIPS-DM y del desarrollo ágil.
 
@@ -68,6 +77,17 @@ cuenta en el momento, su calidad y especificaciones.
     - Archivo .pbix con el tablero de control.
 - Despliegue: En caso de tener una licencia de powerbi pro, se sube el tablero a un espacio de trabajo en la nube y luego se despliega en la web.  
   - Entregables: Link en dónde se puede consultar el tablero. 
+
+# Entregable 4. Video
+
+Video de máximo 5 minutos para una junta directiva mostrando el uso de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.Publicación en el padlet respectivo.
+
+# Entregable 5. Evaluación de otro grupo
+
+Evaluación del video de otro grupo y su publicación en el padlet respectivo. La evaluación debe incluir comentarios y calificación asociados a los siguientes criterios.
+
+(80%) Claridad de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.
+(20%) Lenguaje utilizado, calidad de las imágenes y del sonido
 
 
 
