@@ -1,4 +1,4 @@
-# Entregable 1 Diagrama definitivo del Modelo Multidimensional
+[Link](https://www.youtube.com/watch?v=hKQepsMQAoA)# Entregable 1 Diagrama definitivo del Modelo Multidimensional
 A continuación se presenta el modelo multidimensional final propuesto para el análisis. 
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/ModeloFinal.PNG)
@@ -149,8 +149,7 @@ cuenta en el momento, su calidad y especificaciones.
 
 # Entregable 4. Video
 
-Video de máximo 5 minutos para una junta directiva mostrando el uso de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.Publicación en el padlet respectivo.
-https://www.youtube.com/watch?v=hKQepsMQAoA
+El video se encuentra en el siguiente ![https://www.youtube.com/watch?v=hKQepsMQAoA](Link)
 
 # Entregable 5. Evaluación de otro grupo
 
