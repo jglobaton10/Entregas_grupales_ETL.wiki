@@ -150,6 +150,7 @@ cuenta en el momento, su calidad y especificaciones.
 # Entregable 4. Video
 
 El video se encuentra en el siguiente [Enlace](https://www.youtube.com/watch?v=hKQepsMQAoA)
+Publicación en padlet del video [Video final - ETL](https://uniandes.padlet.org/miadvirtualmde/ckj7sud7jd4qxf1j)
 
 # Entregable 5. Evaluación de otro grupo
 
