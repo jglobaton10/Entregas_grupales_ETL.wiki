@@ -9,8 +9,17 @@ Diagrama definitivo de los modelos multidimensionales utilizados en el proyecto 
 ## Análisis 1: Variación entre infraestructura de aeropuertos y número de vuelos (Tablero de control)
 ### [Link al tablero de control](https://app.powerbi.com/view?r=eyJrIjoiZDNkMTY0YTMtZDYzOS00ODZjLWFhOWYtMWQ1ZDE0ZjRlNGI5IiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9&pageName=ReportSection)
 
-Se actualizó para que tome los datos de la última versión de la base de datos. Las dimensiones cambian en esta entrega. Sin embargo, la tabla de aeropuertos y vuelos cuentan con datos internacionales. 
+Actores beneficiados con  los análisis: Aerolíneas 
 
+Análisis que es posible realizar con este tablero:
+- Viariación entre infraestructura  e indicadores de número de vuelos, # pasajeros, % de sillas vacías y % sillas no utilizadas
+- Análisis por departamento de indicadores de número de vuelos,  # pasajeros, % de sillas vacías y % sillas no utilizadas
+
+Acciones o decisiones que pueden tomar esos actores con los análisis
+- Decisiones respecto a al tipo de equipo que la aerolínea envía a un determinado a aeropuerto, su carga a bordo ofertada y su número de pasajeros.  
+- Utilización de estrategías de sobrecosto sobre número de pasajeros y carga ofertada.   
+
+Análisis posible
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_1.PNG)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_2.PNG)
 
