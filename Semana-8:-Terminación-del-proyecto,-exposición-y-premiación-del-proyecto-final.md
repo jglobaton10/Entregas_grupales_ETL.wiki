@@ -149,7 +149,7 @@ cuenta en el momento, su calidad y especificaciones.
 
 # Entregable 4. Video
 
-El video se encuentra en el siguiente ![https://www.youtube.com/watch?v=hKQepsMQAoA](Link)
+El video se encuentra en el siguiente [Enlace](https://www.youtube.com/watch?v=hKQepsMQAoA)
 
 # Entregable 5. Evaluación de otro grupo
 
