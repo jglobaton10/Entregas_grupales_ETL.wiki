@@ -117,12 +117,26 @@ Evaluación del video de otro grupo y su publicación en el padlet respectivo. L
 
 ##Primer análisis: Comportamiento de vuelos internacionales en Colombia
 * Actores beneficiados: El análisis que se puede ver en el video es de interés para el actor identificado, en este caso las aerolíneas. Sería útil para el video que en la introducción se mencionara de manera explícita el actor beneficiado, pues actualmente está implícito en el discurso.
-* Claridad de los análisis realizados: la distribución general y la paleta de colores son visualmente agradables. Los KPI'se ubican cercanos a la esquina superior izquierda, lo cual sigue el estándar de recomendaciones para el diseño de dashboards. Se puede evidenciar storytelling. El gráfico de árbol permite evidenciar fácilmente los tamaños relativos de cada país, sin embargo, visualmente no es claro sobre qué medida se está realizando la comparación de los países en este objeto. Del mismo se recomienda especificar con relación al promedio, la medida de tiempo sobre el cual se está definiendo este indicador. En relación con los análisis de pasajeros y carga entrante, sería de gran utilidad explicar la forma en la cual éstos aportan al análisis. 
+* Claridad de los análisis realizados: El gráfico de árbol permite evidenciar fácilmente los tamaños relativos de cada país, sin embargo, visualmente no es claro sobre qué medida se está realizando la comparación de los países en este objeto. Del mismo se recomienda especificar con relación al promedio, la medida de tiempo sobre el cual se está definiendo este indicador. En relación con los análisis de pasajeros y carga entrante, sería de gran utilidad explicar la forma en la cual éstos aportan al análisis. 
 * Decisiones a tomar: El análisis es coherente con las propuestas de decisiones que espera que los actores tomen. 
 
 ## Segundo análisis: Cobertura y comportamiento de aeropuertos en Colombia
 * Actores beneficiados: Se puede identificar con claridad el actor beneficiado y la razón por la cual le puede interesar este análisis.
-* Claridad de los análisis: El gráfico de cascada es un elemento clave que permite identificar la 
-* Decisiones a tomar:
+* Claridad de los análisis: El gráfico de cascada es un elemento clave que permite identificar la variación de condiciones de infraestructura a través del tiempo. Cabe destacar que para lograr este propósito, el orden de los años debe mostrarse de manera cronológica buscando así que las variaciones presentadas se analicen con la evolución en el tiempo. Se sugiere revisar el orden de los años en el análisis. Nuevamente en relación a los KPI's es importante incluir la medida de tiempo a la cual se refiere. Finalmente, el mapa y la segmentación por colores permite visualmente hacer un análisis rápido diferenciando la cantidad de aeropuertos los distintos departamentos. Se sugiere revisar los datos en la construcción del objetivo pues es probable que el dato de 140 aeropuertos en Casanare esté alineado al número de registro en la base y no a la cantidad de aeropuerto real en el departamento.
+* Decisiones a tomar: Se evidencia una descripción detallada de la información que contiene el tablero, sin embargo es importante precisar las decisiones que se pueden tomar con este análisis pues no se hacen evidentes en la explicación y en la visualización.
+
+
+## Tercer análisis: Cobertura de aeorpeurtos y comercio exterior en Colombia
+
+* Actores beneficiados: Mencionan los actores interesados en este análisis y la utilidad tiene para ellos.
+* Claridad de los análisis: La idea del análisis es interesante y diferente, sin embargo los gráficos empleados no dejan ver con claridad el análisis propuesto. Se maneja gran cantidad de información en el mismo gráfico y por ejemplo el tipo de aeropuerto es una variable incluida en los filtros, lo cual podría optimizarse y desvincularlo del gráfico para hacerlo más sencillo. En relación a los indicadores el objetivo que persiguen de dar información sobre la cantidad promedio de exportaciones y el PIB promedio aportan de manera importante al análisis, sin embargo, valdría la pena aclarar cómo se definieron los objetivos y analizar si los cumplimientos de 3.200% guardan coherencia con la realidad. No es clara la finalidad de mostrar el número de vuelos con el análisis propuesto. 
+* Decisiones a tomar: es clara la decisión que se puede tomar con el análisis.
 
 (20%) Lenguaje utilizado, calidad de las imágenes y del sonido
+
+* La distribución general y la paleta de colores son visualmente agradables. Los KPI'se ubican cercanos a la esquina superior izquierda, lo cual sigue el estándar de recomendaciones para el diseño de dashboards. Se puede evidenciar storytelling.
+* El lenguaje utilizado fue claro y sencillo. Acompañó la explicación para lograr entender los objetivos del análisis y explicación de cada elemento. El dominio y manejo de cada análisis fue adecuado para la presentación del video.
+* Se sugiere revisar la calidad del sonido pues se dificulta mucho sobre todo en la primera parte del video comprender con claridad al locutor. 
+* La calidad de las imágenes es óptima.
+
+Calificación asignada: Excelente trabajo
