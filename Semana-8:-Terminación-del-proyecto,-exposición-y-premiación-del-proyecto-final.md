@@ -91,6 +91,24 @@ Análisis OLAP actualizado
 
 ## Parte 1: Diagrama de arquitectura de componentes
 
+El diagrama de arquitectura de los componentes del proyecto presentado a continuación es una modificación de la arquitectura comercial de Oracle
+
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Infraestructura.PNG)
+
+El anterior diagrama muestra la conversión de fuentes dadas directamente por Infraestructura Visible y fuentes externas como la información del Producto Interno Bruto proporcionada por el DANE, con el propósito de obtener información útil para los usuarios finales.
+Los componentes de la arquitectura son:
+
+1.  Entrada de los datos: En este proyecto se tienen en cuenta las fuentes internas proporcionadas por Infraestructura Visible (Vuelos, Aeropuertos y Centros Poblados) y la fuente externa que está relacionada con la información proporcionada por el DANE sobre el PIB.
+
+2. ETL: Las  fuentes internas y externas anteriormente mencionadas deben ser extraídas y luego transformados, de acuerdo con las necesidades de la organización para finalmente ser cargados en un lugar para su posterior uso.
+
+3. Almacenamiento de los datos: La información extraída y transformada, finalmente se carga en bodega de datos (Data Warehouse) o el Data Marts 
+4. Analítica: Se usa la información contenida en la bodega de datos para realizar análisis de tipo descriptivo y proporcionar información de interés a Infraestructura Visible
+
+5. Visualización: En este quinto componente el propósito es entregar al usuario final herramientas encargadas de suministrar información de interés que apoyen a la toma de decisiones. Como resultado se entrega tableros de control y un cubo OLAP.
+
+Todos los componentes anteriores fueron realizados durante el proyecto donde la entrega final tanto del ETL como de los tableros de control y cubo OLAP se presenta en la entrega de esta semana.
+
 ## Parte 2. Metodología propuesta
 La metodología propuesta se puede apreciar en la figura a continuación. Esta se diseñó a partir de la metodología del grupo
 Kimball e incorpora elementos de la metodología CRIPS-DM y del desarrollo ágil.
@@ -137,6 +155,8 @@ Video de máximo 5 minutos para una junta directiva mostrando el uso de los aná
 Evaluación del video de otro grupo y su publicación en el padlet respectivo. La evaluación debe incluir comentarios y calificación asociados a los siguientes criterios.
 
 (80%) Claridad de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.
+
+Se realiza la evaluación del análisis al grupo 4
 
 ## Primer análisis: Comportamiento de vuelos internacionales en Colombia
 * Actores beneficiados: El análisis que se puede ver en el video es de interés para el actor identificado, en este caso las aerolíneas. Sería útil para el video que en la introducción se mencionara de manera explícita el actor beneficiado, pues actualmente está implícito en el discurso.
