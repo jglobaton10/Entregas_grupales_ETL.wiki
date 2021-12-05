@@ -19,7 +19,7 @@ Acciones o decisiones que pueden tomar esos actores con los análisis
 - Decisiones respecto a al tipo de equipo que la aerolínea envía a un determinado a aeropuerto, su carga a bordo ofertada y su número de pasajeros.  
 - Utilización de estrategías de sobrecosto sobre número de pasajeros y carga ofertada.   
 
-Análisis posible
+
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_1.PNG)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_2.PNG)
 
