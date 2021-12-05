@@ -11,8 +11,8 @@ Diagrama definitivo de los modelos multidimensionales utilizados en el proyecto 
 
 Se actualizó para que tome los datos de la última versión de la base de datos. Las dimensiones cambian en esta entrega. Sin embargo, la tabla de aeropuertos y vuelos cuentan con datos internacionales. 
 
-![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero.PNG)
-![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_2..PNG)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_1.PNG)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_2.PNG)
 
 ## Análisis # 2. Coberturas por aerolínea desde cada país
 [Link al tablero Web](https://app.powerbi.com/view?r=eyJrIjoiNzZmMzk2MDYtYzBmMy00NjUxLTliNTctOWVlN2JhN2M5YTAzIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
