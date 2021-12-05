@@ -1,10 +1,20 @@
 # Entregable 1 Diagrama definitivo del Modelo Multidimensional
-Diagrama definitivo de los modelos multidimensionales utilizados en el proyecto y descripción con la justificación de los últimos ajustes realizados.
+A continuación se presenta el modelo multidimensional final propuesto para el análisis. 
 
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/ModeloFinal.PNG)
+
+- Las fuentes de datos manejadas en este proyecto son los archivos entregados por el cliente con información de vuelos y aeropuertos, la información del PIB de Colombia de los años 2010 a 2019, y la información de aeropuertos del mundo de las bases de datos de la Aerocivil
+- Se propone el manejo de historia en las dimensiones de DimAeropuertosy DimInformación PIB.
+- Se incluye la información de aeropuertos del mundo proveniente de las bases de datos de la Aerocivil.
+- Para la dimensión DimAeropuertos se incluyen los atributos de "Ubicación" el cual toma los valores de "Nacional" o "Internacional", y el de Pais correspondiente a cada aeropuerto. Para los aeropuertos incluidos a través de la base de datos de la Aerocivil, los atributos incluidos son Sigla, Nombre, Municipio, Pais y Ubicación, los demás tendrán valor NULL
+- Las demás dimensiones, así como las tabla de hechos permanecen constantes frente a las entregas anterioires
+ 
 
 # Entregable 2
 
 ## Código ETL 
+
+
 
 ## Análisis 1: Variación entre infraestructura de aeropuertos y número de vuelos (Tablero de control)
 ### [Link al tablero de control](https://app.powerbi.com/view?r=eyJrIjoiZDNkMTY0YTMtZDYzOS00ODZjLWFhOWYtMWQ1ZDE0ZjRlNGI5IiwidCI6IjQ0ODhlODRkLWI3NjMtNDUzOC1hY2EyLWU1ZTEwNGNlNTI0NiIsImMiOjN9&pageName=ReportSection)
