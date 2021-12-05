@@ -150,6 +150,7 @@ cuenta en el momento, su calidad y especificaciones.
 # Entregable 4. Video
 
 Video de máximo 5 minutos para una junta directiva mostrando el uso de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.Publicación en el padlet respectivo.
+https://www.youtube.com/watch?v=hKQepsMQAoA
 
 # Entregable 5. Evaluación de otro grupo
 
