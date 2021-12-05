@@ -11,8 +11,8 @@ Diagrama definitivo de los modelos multidimensionales utilizados en el proyecto 
 
 Se actualizó para que tome los datos de la última versión de la base de datos. Las dimensiones cambian en esta entrega. Sin embargo, la tabla de aeropuertos y vuelos cuentan con datos internacionales. 
 
-![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_1.PNG)
-![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_2.PNG)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero.PNG)
+![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_2..PNG)
 
 ## Análisis # 2. Coberturas por aerolínea desde cada país
 [Link al tablero Web](https://app.powerbi.com/view?r=eyJrIjoiNzZmMzk2MDYtYzBmMy00NjUxLTliNTctOWVlN2JhN2M5YTAzIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
@@ -114,12 +114,15 @@ Video de máximo 5 minutos para una junta directiva mostrando el uso de los aná
 Evaluación del video de otro grupo y su publicación en el padlet respectivo. La evaluación debe incluir comentarios y calificación asociados a los siguientes criterios.
 
 (80%) Claridad de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.
+
+##Primer análisis: Comportamiento de vuelos internacionales en Colombia
+* Actores beneficiados: El análisis que se puede ver en el video es de interés para el actor identificado, en este caso las aerolíneas. Sería útil para el video que en la introducción se mencionara de manera explícita el actor beneficiado, pues actualmente está implícito en el discurso.
+* Claridad de los análisis realizados: la distribución general y la paleta de colores son visualmente agradables. Los KPI'se ubican cercanos a la esquina superior izquierda, lo cual sigue el estándar de recomendaciones para el diseño de dashboards. Se puede evidenciar storytelling. El gráfico de árbol permite evidenciar fácilmente los tamaños relativos de cada país, sin embargo, visualmente no es claro sobre qué medida se está realizando la comparación de los países en este objeto. Del mismo se recomienda especificar con relación al promedio, la medida de tiempo sobre el cual se está definiendo este indicador. En relación con los análisis de pasajeros y carga entrante, sería de gran utilidad explicar la forma en la cual éstos aportan al análisis. 
+* Decisiones a tomar: El análisis es coherente con las propuestas de decisiones que espera que los actores tomen. 
+
+## Segundo análisis: Cobertura y comportamiento de aeropuertos en Colombia
+* Actores beneficiados: Se puede identificar con claridad el actor beneficiado y la razón por la cual le puede interesar este análisis.
+* Claridad de los análisis: El gráfico de cascada es un elemento clave que permite identificar la 
+* Decisiones a tomar:
+
 (20%) Lenguaje utilizado, calidad de las imágenes y del sonido
-
-
-
-
-
-
- 
-
