@@ -1,5 +1,6 @@
 
 
+
 # Entregable 2
 
 ## Análisis 1: Variación entre infraestructura de aeropuertos y número de vuelos (Tablero de control)
@@ -9,6 +10,27 @@ Se actualizó para que tome los datos de la última versión de la base de datos
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero.PNG)
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_2..PNG)
+
+## Análisis # 2. Coberturas por aerolínea desde cada país
+[Link al tablero Web](https://app.powerbi.com/view?r=eyJrIjoiNzZmMzk2MDYtYzBmMy00NjUxLTliNTctOWVlN2JhN2M5YTAzIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
+[Link al tablero de control 2](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Tablero%20nuevo%20an%C3%A1lisis.pbix)
+
+Actores beneficiados con los análisis: Principalmente las aerolíneas a nivel mundial
+
+Análisis que es posible realizar con este tablero:
+* Participación de mercado general de la aerolínea en los vuelos que salen del país en cantidad de pasajeros transportados
+* Participación de mercado de la aerolínea hacia un país específico en cantidad de pasajeros transportados
+* Cantidad total de pasajeros transportados vs cantidad de sillas ofertadas
+* Cantidad de carga total ofertada vs cantidad de carga a bordo
+
+Acciones o decisiones que pueden tomar esos actores con los análisis
+* Eliminar rutas que no están siendo rentables debido a la cantidad de pasajeros que se están transportando
+* Enviar más vuelos a países con mayor demanda de pasajeros
+* Abrir nuevas rutas a países en donde actualmente no hay cobertura por parte de la aerolínea
+
+![Participación de mercado general desde un país hacia los diferentes destinos](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Imagen%20Tablero%20Nuevo%20An%C3%A1lisis%201.png)
+
+![Participación de mercado hacia un destino en específico](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Imagen%20Tablero%20Nuevo%20An%C3%A1lisis%202.png)
 
 # Entregable 3
 La metodología propuesta se puede apreciar en la figura a continuación. Esta se diseñó a partir de la metodología del grupo
