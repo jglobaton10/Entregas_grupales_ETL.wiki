@@ -66,18 +66,19 @@ El cubo de realizó en Visual Studio donde se puede observar la tabla de hechos 
 
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/cuboolap.PNG)
 
-Actores beneficiados con  los análisis: Entes gubernamentales como la secretaria de planeación y desarrollo de los departamentos y ministerio de transporte 
+Actores beneficiados con  los análisis: Entes gubernamentales como la secretaria de planeación y desarrollo de los departamentos ,el ministerio de transporte e Infraestructura Visible ya que están interesados en relacionar la infraestructura aeroportuaria con otros factores de la economía y desarrollo económico de país
 
-Análisis que se pueden realizar con el tablero:
+Análisis que se pueden realizar con el análisis OLAP:
 
-* Observar la variación del PIB de un determinado departamento a través del tiempo
-* Observar la variación del número de pasajeros y variación de carga por el total de aeropuertos del departamento a traes del tiempo
+* Observar la variación del PIB de un determinado departamento en los años 2015,2016,2017 y 2018
+* Observar la variación del número de pasajeros y variación de carga a bordo por el total de aeropuertos del departamento a través del tiempo
+* Observar la variación del número de vuelos por departamento
 * Observar la variación de las anteriores características de acuerdo con las variaciones en la infraestructura aeroportuaria de los departamentos: Longitud y ancho de la pista
 
 Acciones o decisiones que pueden tomar esos actores con los análisis:
 
-* Analizar el impacto que tiene los cambios en la infraestructura aeroportuaria del departamento en el PIB de este
-* Incrementar o disminuir la longitud y ancho de pista de acuerdo al comportamiento del PIB anual
+* Analizar el impacto que tiene los cambios en la infraestructura aeroportuaria del departamento en el PIB del mismo
+* Realizar una inversión o por el contrario disminuir la longitud y ancho de pista de acuerdo al comportamiento del PIB anual y las respectivas medidas de variación anteriormente presentadas
 
 Análisis OLAP anterior
 
