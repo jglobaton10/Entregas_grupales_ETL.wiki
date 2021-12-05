@@ -115,7 +115,7 @@ Evaluación del video de otro grupo y su publicación en el padlet respectivo. L
 
 (80%) Claridad de los análisis realizados, los actores beneficiados con los análisis y las acciones o decisiones que pueden tomar esos actores con los análisis.
 
-##Primer análisis: Comportamiento de vuelos internacionales en Colombia
+## Primer análisis: Comportamiento de vuelos internacionales en Colombia
 * Actores beneficiados: El análisis que se puede ver en el video es de interés para el actor identificado, en este caso las aerolíneas. Sería útil para el video que en la introducción se mencionara de manera explícita el actor beneficiado, pues actualmente está implícito en el discurso.
 * Claridad de los análisis realizados: El gráfico de árbol permite evidenciar fácilmente los tamaños relativos de cada país, sin embargo, visualmente no es claro sobre qué medida se está realizando la comparación de los países en este objeto. Del mismo se recomienda especificar con relación al promedio, la medida de tiempo sobre el cual se está definiendo este indicador. En relación con los análisis de pasajeros y carga entrante, sería de gran utilidad explicar la forma en la cual éstos aportan al análisis. 
 * Decisiones a tomar: El análisis es coherente con las propuestas de decisiones que espera que los actores tomen. 
