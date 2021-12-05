@@ -142,4 +142,5 @@ Evaluación del video de otro grupo y su publicación en el padlet respectivo. L
 Calificación asignada: Excelente trabajo
 
 ## Retroalimentación en Padlet
+La retroalimentación queda en el Padlet: Propestas de proyecto grupo D, tal como se muestra en la imagen a continuación.
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/Retroalimentaci%C3%B3n%204.PNG)
