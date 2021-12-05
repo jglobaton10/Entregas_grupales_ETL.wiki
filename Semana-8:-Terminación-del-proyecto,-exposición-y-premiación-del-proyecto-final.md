@@ -14,6 +14,10 @@ A continuación se presenta el modelo multidimensional final propuesto para el a
 
 ## Código ETL 
 
+El ajuste realizado al ETL permite integrar la nueva fuente de información relacionada con los aeropuertos del mundo proveniente de las bases de datos de la Aerocivil. A dichos datos se les asigna el año de información 2013, esto con el fin de, mediante el manejo de historia, reemplazar los aeropuertos nacionales incluidos en la información suministrada por el cliente. Para loa aeropuertos del mundo no se crean dimensiones nuevas, sino que se hace uso de la estructura de la dimensión DimAeropuertos.A continuación se encuentra el link al notebook de Jupyter con el proceso final del ETL realizado, haciendo uso de las máquinas virtuales dadas por la Universidad, conectando pyspark con la base de datos de sql server
+
+[Link al Notebook con el ETL Final](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/ETLModeloFinal.ipynb)
+
 
 
 ## Análisis 1: Variación entre infraestructura de aeropuertos y número de vuelos (Tablero de control)
