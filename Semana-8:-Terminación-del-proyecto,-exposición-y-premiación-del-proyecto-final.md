@@ -38,9 +38,8 @@ Acciones o decisiones que pueden tomar esos actores con los análisis
 ![](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Semana%208/tablero_L_2.PNG)
 
 ## Análisis # 2. Coberturas por aerolínea desde cada país
-[Link al tablero Web](https://app.powerbi.com/view?r=eyJrIjoiNzZmMzk2MDYtYzBmMy00NjUxLTliNTctOWVlN2JhN2M5YTAzIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
-[Link al tablero de control 2](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Tablero%20nuevo%20an%C3%A1lisis.pbix)
-
+[Link al Tablero de Control Web](https://app.powerbi.com/view?r=eyJrIjoiNzZmMzk2MDYtYzBmMy00NjUxLTliNTctOWVlN2JhN2M5YTAzIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
+[Archivo Power BI](https://github.com/jglobaton10/Entregas_grupales_ETL/blob/main/Tablero%20nuevo%20an%C3%A1lisis.pbix)
 Actores beneficiados con los análisis: Principalmente las aerolíneas a nivel mundial
 
 Análisis que es posible realizar con este tablero:
